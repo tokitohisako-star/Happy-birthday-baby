@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Andrei! 🖤</title>
+<style>
+  :root { --primary: #dc143c; --glass: rgba(0, 0, 0, 0.9); }
+  body {
+    margin: 0; background: #000 url('https://i.postimg.cc/FHtx8w63/IMG-0144.jpg') center/cover no-repeat fixed;
+    color: white; font-family: 'Georgia', serif; text-align: center; overflow: hidden;
+  }
+  .screen {
+    display: none; height: 100vh; width: 100vw; justify-content: center;
+    align-items: center; flex-direction: column; background: var(--glass);
+    padding: 20px; box-sizing: border-box; position: absolute; top: 0; left: 0;
+  }
+  .active { display: flex !important; animation: fadeIn 1s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  
+  button {
+    padding: 15px 35px; background: var(--primary); color: white; border: none;
+    border-radius: 50px; font-size: 18px; font-weight: bold; cursor: pointer;
+    margin-top: 20px; box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+  }
+  
+  .character { width: 280px; max-width: 80%; filter: drop-shadow(0 0 15px var(--primary)); animation: float 3s infinite ease-in-out; }
+  .flower { width: 100px; height: 100px; cursor: pointer; margin: 10px; transition: opacity 0.3s; }
+  
+  .letter-box {
+    max-width: 500px; background: rgba(255,255,255,0.1); padding: 25px;
+    border-radius: 15px; border: 1px solid rgba(255,255,255,0.2);
+    max-height: 50vh; overflow-y: auto; font-style: italic; line-height: 1.6; text-align: left;
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+  .hidden { display: none !important; }
+  #yt-player { position: absolute; top: -9999px; }
+</style>
+</head>
+<body>
+
+<div id="yt-player"></div>
+
+<div id="s1" class="screen active">
+  <h1 style="color:var(--primary); font-size: 2.2rem;">For My Love...</h1>
+  <p>I made a little journey for you.</p>
+  <button onclick="startEverything()">Open Gift 🎁</button>
+</div>
+
+<div id="s2" class="screen">
+  <h2>Make a wish and blow... 🕯️</h2>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <img id="candleImg" src="https://i.postimg.cc/bw3GXBYH/E57724BC-F170-420F-BFA3-CF3D19A34ADB.gif" width="120" style="margin-bottom: -10px; z-index: 2;">
+    <img src="https://i.postimg.cc/s2b78NwV/27E9B9A6-9F77-4E71-A16B-8E67B674C584.png" width="220" style="z-index: 1;">
+  </div>
+  <button id="cutBtn" class="hidden" onclick="next('s2','s3')">The candles are out! 🍰</button>
+</div>
+
+<div id="s3" class="screen">
+  <h2>Say Ahhh~ 🍰</h2>
+  <img class="character" src="https://i.postimg.cc/tgqMJYjJ/BC84192D-3C5D-45BF-AC60-709C1D92D3B7.png">
+  <br>
+  <p>Tap the cake to feed me!</p>
+  <img src="https://i.postimg.cc/s2b78NwV/27E9B9A6-9F77-4E71-A16B-8E67B674C584.png" style="width:100px; cursor:pointer;" onclick="this.style.transform='scale(0.8)'; this.style.opacity='0.5'; document.getElementById('walkBtn').classList.remove('hidden');">
+  <button id="walkBtn" class="hidden" onclick="next('s3','s4')">Walk with me? 💗</button>
+</div>
+
+<div id="s4" class="screen">
+  <h2>The Garden of Us 🌿</h2>
+  <img class="character" src="https://i.postimg.cc/0ycCtnTM/40550E92-9D67-449C-BF27-733EE0A8DF9F.png">
+  <button onclick="next('s4','s5')">Take my hand</button>
+</div>
+
+<div id="s5" class="screen">
+  <div id="flowerBed">
+    <h2>Pick these for me... 🌸</h2>
+    <img src="https://i.postimg.cc/yNJsxQB9/322A3434-B20A-4F50-9AAB-EF310D1F1D5E.gif" class="flower" onclick="pluck(this)">
+    <img src="https://i.postimg.cc/4N8Dc6Wb/800FAECB-79F1-4034-9C03-343143EA43C4.gif" class="flower" onclick="pluck(this)">
+    <img src="https://i.postimg.cc/Nf0VQyQH/5E908609-3677-410A-B705-BA8ECF03E742.gif" class="flower" onclick="pluck(this)">
+  </div>
+  <div id="charWithBouquet" class="hidden">
+     <img class="character" src="https://i.postimg.cc/CKL2vzdb/IMG-0168.png">
+     <br>
+     <button onclick="next('s5','s6')">Follow me... 💌</button>
+  </div>
+</div>
+
+<div id="s6" class="screen">
+  <img class="character" src="https://i.postimg.cc/pXz3rwgx/IMG-0167.png">
+  <button onclick="next('s6','s7')">Open your letter</button>
+</div>
+
+<div id="s7" class="screen">
+  <div class="letter-box">
+    <h3 style="color:var(--primary); margin-top:0;">Happy Birthday, My Love!!</h3>
+    <p>To the most wonderful, beautiful, and strongest person I have ever known—Happy Birthday, my love! Today is the day the universe blessed this world with you, and I cannot express how grateful I am to have you in my life.</p>
+    <p>You are my heart, my happiness, and my greatest gift. You make my world brighter with your smile, warmer with your love, and stronger with your presence. Every single day, I am amazed by your kindness, your strength, and your beautiful soul. You inspire me to be a better person, and I feel so incredibly lucky to walk this journey of life with you.</p>
+    <p>From the moment you came into my life, everything changed for the better. You have brought me endless joy, laughter, and love, and I can't imagine my life without you. You are the reason behind my biggest smiles, my happiest days, and my most cherished memories. You fill my heart in ways words will never be able to describe.</p>
+    <p>Even though distance separates us right now, how I feel for you will never change. May this year bring you as much happiness and joy as you bring into my life. I can't wait to make more beautiful memories together. Enjoy your day to the fullest, and remember, I'm always cheering for you from afar! I love you my love popope and once again Happy Birthday!!</p>
+    <p><strong>I love you my love Andrei!</strong></p>
+  </div>
+  <button id="vBtn" onclick="playVoice()">Click to Hear My Voice 🎙️</button>
+  <h1 id="finalLove" class="hidden" style="color:var(--primary); margin-top:15px;">I Love You Always ❤️</h1>
+</div>
+
+<script>
+let ytPlayer;
+let plucked = 0;
+const voice = new Audio("https://files.catbox.moe/q85hir.m4a");
+voice.load();
+
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('yt-player', {
+    height: '0', width: '0', videoId: 'Wf4_QRHPbGo',
+    playerVars: { 'autoplay': 1, 'loop': 1, 'playlist': 'Wf4_QRHPbGo', 'playsinline': 1 },
+    events: { 'onReady': (e) => { e.target.mute(); } }
+  });
+}
+
+function startEverything() {
+  if(ytPlayer && ytPlayer.playVideo) {
+    ytPlayer.unMute();
+    ytPlayer.setVolume(40);
+    ytPlayer.playVideo();
+  }
+  voice.play().then(() => { voice.pause(); voice.currentTime = 0; });
+
+  next('s1', 's2');
+  
+  setTimeout(() => { 
+    document.getElementById('candleImg').src = "https://i.postimg.cc/bNqNz95w/IMG-0172.png";
+    document.getElementById('cutBtn').classList.remove('hidden');
+  }, 4000);
+}
+
+function next(curr, nextId) {
+  document.getElementById(curr).classList.remove('active');
+  document.getElementById(nextId).classList.add('active');
+}
+
+function pluck(el) {
+  el.style.opacity = "0";
+  setTimeout(() => {
+    el.style.display = "none";
+    plucked++;
+    if(plucked === 3) {
+      document.getElementById('flowerBed').classList.add('hidden');
+      document.getElementById('charWithBouquet').classList.remove('hidden');
+    }
+  }, 300);
+}
+
+function playVoice() {
+  if(ytPlayer) ytPlayer.setVolume(10);
+  voice.play();
+  document.getElementById('finalLove').classList.remove('hidden');
+  document.getElementById('vBtn').innerText = "Playing... 🔊";
+}
+</script>
+</body>
+</html>
